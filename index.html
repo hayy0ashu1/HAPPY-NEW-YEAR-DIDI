@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Tanya Didi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #f9f9f9, #ececec);
+    color: #000;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Credit */
+.credit {
+    position: fixed;
+    top: 12px;
+    right: 18px;
+    font-size: 14px;
+    opacity: 0.7;
+    z-index: 10;
+}
+
+/* Flowing text */
+.flow-text {
+    font-size: 2.6em;
+    font-weight: 700;
+    background: linear-gradient(270deg, #000, #fff, #000);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: flow 6s ease infinite;
+}
+
+.flow-para {
+    font-size: 1.2em;
+    max-width: 900px;
+    margin: auto;
+    background: linear-gradient(270deg, #000, #fff, #000);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: flow 8s ease infinite;
+}
+
+@keyframes flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section {
+    padding: 70px 20px;
+}
+
+#countdown {
+    font-size: 1.6em;
+    margin-top: 15px;
+}
+
+.slideshow img {
+    width: 260px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.gallery video {
+    width: 260px;
+    border-radius: 18px;
+    margin: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: black;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+footer {
+    padding: 25px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: black;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="credit">Build by @hayy__ashu</div>
+
+<!-- ✅ BACKGROUND MUSIC ADDED -->
+<audio id="music" loop>
+    <source src="mysong.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<60;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(3+Math.random()*5)+"s";
+    c.style.opacity=Math.random();
+    document.body.appendChild(c);
+}
+</script>
+
+<section class="reveal">
+    <h1 class="flow-text">🎆 Happy New Year Tanya Didi ❤️</h1>
+    <div id="countdown" class="flow-para"></div>
+    <p class="flow-para">
+        Is naye saal par main dil se aapko wish kar raha hoon Tanya Didi.
+        Aap meri zindagi ki sabse strong aur pyaari inspiration ho.
+    </p>
+    <button onclick="toggleMusic()">🎶 Play / Pause Song</button>
+</section>
+
+<section class="reveal">
+    <h2 class="flow-text">💌 New Year Message</h2>
+    <p class="flow-para">
+        2026 aapki life mein khushiyan, sukoon aur nayi umeedein laaye.
+        Har din aapke chehre par wahi muskaan rahe jo sabko roshan kar deti hai.
+    </p>
+</section>
+
+<section class="reveal">
+    <h2 class="flow-text">📝 A Small Poem For You</h2>
+    <p class="flow-para">
+        Naya saal, nayi si shuruaat,<br>
+        Tanya Didi, aap ho meri har baat.<br>
+        Har dua mein aapka hi naam,<br>
+        Mera pyaar rahe hamesha be-intehaan.
+    </p>
+</section>
+
+<section class="slideshow reveal">
+    <h2 class="flow-text">📸 Our Memories</h2>
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</section>
+
+<section class="gallery reveal">
+    <h2 class="flow-text">🎥 Videos</h2>
+    <video src="video1.mp4" controls></video>
+    <video src="video2.mp4" controls></video>
+</section>
+
+<footer>
+    Made with ❤️ for Tanya Didi | New Year Special
+</footer>
+
+<script>
+/* 🎵 Music with fade-in */
+let music = document.getElementById("music");
+music.volume = 0;
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        let v = 0;
+        let fade = setInterval(()=>{
+            if(v < 0.6){
+                v += 0.02;
+                music.volume = v;
+            } else {
+                clearInterval(fade);
+            }
+        },200);
+    } else {
+        music.pause();
+    }
+}
+
+/* Countdown */
+const target=new Date("January 1, 2026 00:00:00").getTime();
+setInterval(()=>{
+    let now=new Date().getTime();
+    let d=target-now;
+    let days=Math.floor(d/(1000*60*60*24));
+    let hrs=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    let min=Math.floor((d%(1000*60*60))/(1000*60));
+    let sec=Math.floor((d%(1000*60))/1000);
+    document.getElementById("countdown").innerHTML=
+    `New Year in ${days}d ${hrs}h ${min}m ${sec}s`;
+},1000);
+
+/* Scroll animation */
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".reveal").forEach(el=>{
+        if(el.getBoundingClientRect().top < window.innerHeight-120){
+            el.classList.add("active");
+        }
+    });
+});
+
+/* Slideshow */
+let slideIndex=0;
+let slides=document.querySelectorAll(".slideshow img");
+function showSlides(){
+    slides.forEach(s=>s.style.display="none");
+    slideIndex++;
+    if(slideIndex>slides.length){slideIndex=1}
+    slides[slideIndex-1].style.display="block";
+    setTimeout(showSlides,2500);
+}
+showSlides();
+</script>
+
+</body>
+</html>
